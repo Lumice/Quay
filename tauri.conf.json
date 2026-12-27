@@ -1,6 +1,6 @@
 {
   "productName": "Quay",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "identifier": "io.github.lumice.quay",
   "build": { "frontendDist": "dist", "beforeBuildCommand": "npm run web" },
   "app": {

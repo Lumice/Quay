@@ -97,13 +97,16 @@ async fn latest() -> Result<Option<Release>> {
 pub async fn check() -> Result<Option<String>> {
     Ok(latest().await?.map(|release| release.version))
 }
+fn asset_url(version: &str, asset: &str) -> String {
+    format!("{RELEASES}/download/v{version}/{asset}")
+}
 pub async fn install(expected: String) -> Result<()> {
     let r = latest().await?.context("No newer release available")?;
     ensure!(
         r.version == expected,
         "Release changed. Check for updates again."
     );
-    let bytes = fetch(format!("{RELEASES}/v{}/{ASSET}", r.version), MAX_SIZE).await?;
+    let bytes = fetch(asset_url(&r.version, ASSET), MAX_SIZE).await?;
     tokio::task::spawn_blocking(move || {
         check_bytes(&r, &bytes)?;
         let executable = std::env::current_exe()?;
@@ -153,6 +156,15 @@ fn replace(exe: &Path, bytes: &[u8]) -> Result<()> {
 mod tests {
     use super::*;
     use ring::signature::{Ed25519KeyPair, KeyPair};
+    #[test]
+    fn versioned_github_asset_urls() {
+        for asset in ["quay-linux-x64", "Quay-Setup-x64.exe"] {
+            assert_eq!(
+                asset_url("0.2.0", asset),
+                format!("https://github.com/Lumice/Quay/releases/download/v0.2.0/{asset}")
+            );
+        }
+    }
     #[test]
     fn release_requires_signed_metadata_and_matching_asset() {
         let keys = Ed25519KeyPair::generate_pkcs8(&ring::rand::SystemRandom::new()).unwrap();

@@ -15,7 +15,7 @@ Quay is a native Rust downloader with a Tauri and Svelte desktop interface. Both
 
 **Windows** — Run `Quay-Setup-x64.exe`. The per-user installer includes the x64 loader. Install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if needed. The installer does not have a Windows Authenticode certificate.
 
-[Verify the signed checksums](docs/updates.md) before installing. Older builds without the Updates button need a one-time manual installation.
+[Verify the signed checksums](docs/updates.md) before installing. If you have 0.2.0 or earlier, install the current package manually once. The updater in 0.2.0 can detect releases but fails to download them.
 
 ## Download a selection
 

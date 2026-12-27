@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Fixed the GitHub download URL for verified updates on Linux and Windows.
+- Install this release manually if you are using 0.2.0 or earlier.
+
 ## 0.2.0
 
 First public release.

@@ -2,7 +2,7 @@
 
 Quay checks for a newer stable release at startup, at most once per day following a successful check. Open **Updates** in the top bar to opt out or check immediately. After you confirm, Quay downloads the appropriate x64 asset, checks the Ed25519 signature on the manifest and checks the asset’s SHA-256 digest before installation. The public verification key ships in the app. A failed verification leaves the current executable in place.
 
-On Linux, Quay needs write access to its directory and the executable name `quay`. The update replaces that executable atomically. Close and reopen the app to run it. On Windows, Quay opens the verified per-user installer and exits. Finish the installer before opening the new version. Finish or stop transfers before installing. Older versions without **Updates** need a manual upgrade.
+On Linux, Quay needs write access to its directory and the executable name `quay`. The update replaces that executable atomically. Close and reopen the app to run it. On Windows, Quay opens the verified per-user installer and exits. Finish the installer before opening the new version. Finish or stop transfers before installing. Versions 0.2.0 and earlier require a one-time manual upgrade. The first release used an incorrect URL when fetching the installer.
 
 ## Check a download
 

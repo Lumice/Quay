@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Quay
+Comment=Select, verify and download depot files
+Exec=quay %f
+Icon=quay
+Terminal=false
+Categories=Network;FileTransfer;
+StartupWMClass=quay

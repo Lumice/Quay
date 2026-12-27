@@ -1,0 +1,27 @@
+{
+  "productName": "Quay",
+  "version": "0.2.0",
+  "identifier": "io.github.lumice.quay",
+  "build": { "frontendDist": "dist", "beforeBuildCommand": "npm run web" },
+  "app": {
+    "windows": [
+      {
+        "title": "Quay",
+        "width": 1160,
+        "height": 736,
+        "minWidth": 900,
+        "minHeight": 640,
+        "decorations": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "appimage"],
+    "icon": ["icons/icon.png", "icons/icon.ico"]
+  }
+}
